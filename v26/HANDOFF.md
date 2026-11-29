@@ -70,7 +70,7 @@ unmasked, or differently masked v26 attempts remain pending. Dry runs, transfer
 failures, and solver failures without receipts do not advance the cursor; a
 later product-stage failure does not undo completed image work. Use
 `--max-images N` to change the 40-image cap and `--oldest-night` to move the
-default 2026-06-30 floor deliberately.
+default 2026-01-01 archive floor deliberately.
 
 The two existing databases are reused. V26 appends versioned runs to
 `results/stars.sqlite` and adds `mmto_v26_observations` to
@@ -123,9 +123,8 @@ the folding changes only the plotted horizontal coordinate. The default
 selection is the strict interval `5 < period < 30` days and catalogue magnitude
 `< 5.0`; all three limits are adjustable with `--variable-min-period-days`,
 `--variable-max-period-days`, and `--variable-max-catalogue-magnitude`. The
-default UTC boundary is
-`2026-06-30T00:00:00Z`, so the isolated March 2026 point is audited but not
-plotted. The frozen local VSX association keeps runtime operation offline.
+default UTC boundary is `2026-01-01T00:00:00Z`, covering the complete MMTO
+archive. The frozen local VSX association keeps runtime operation offline.
 
 For each R/G/B channel, v26 fits the nightly points with the published period
 held fixed. The unweighted magnitude-space model is

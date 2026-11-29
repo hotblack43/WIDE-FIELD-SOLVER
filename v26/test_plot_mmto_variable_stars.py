@@ -98,6 +98,13 @@ class ProductFixture:
 
 
 class VariableStarSelectionTests(unittest.TestCase):
+    def test_cli_default_covers_the_complete_2026_mmto_archive(self):
+        args = variable_star_plots._parser().parse_args(
+            ["--nightly-calibration", "calibration", "--output", "output"]
+        )
+
+        self.assertEqual(args.start_utc, datetime(2026, 1, 1, tzinfo=UTC))
+
     def test_same_night_measurements_are_flux_averaged_into_one_point(self):
         measurements = [
             _measurement("star", "2026-08-01T01:00:00Z", "G", "0"),
@@ -146,7 +153,7 @@ class VariableStarSelectionTests(unittest.TestCase):
                 audit = list(csv.DictReader(source))
 
         self.assertEqual(summary["selected_star_count"], 1)
-        self.assertEqual([row["channel"] for row in plotted], ["R", "G", "B"])
+        self.assertEqual([row["channel"] for row in plotted], ["R", "R", "G", "B"])
         self.assertAlmostEqual(
             float(plotted[-1]["flux_averaged_corrected_magnitude"]),
             1.23456789,
@@ -154,8 +161,8 @@ class VariableStarSelectionTests(unittest.TestCase):
         )
         self.assertEqual({row["channel"] for row in plotted}, {"R", "G", "B"})
         march = [row for row in audit if row["observed_utc"].startswith("2026-03")]
-        self.assertEqual(march[0]["plot_status"], "excluded")
-        self.assertEqual(march[0]["exclusion_reason"], "before_start_utc")
+        self.assertEqual(march[0]["plot_status"], "plotted")
+        self.assertEqual(march[0]["exclusion_reason"], "")
 
     def test_period_boundary_and_flag_are_strict(self):
         periods = ("5", "5.001", "29.999", "30", "nan", "inf")

@@ -26,7 +26,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "v26" / "data"
 UTC = timezone.utc
-DEFAULT_START_UTC = datetime(2026, 6, 30, tzinfo=UTC)
+DEFAULT_START_UTC = datetime(2026, 1, 1, tzinfo=UTC)
 DEFAULT_MIN_PERIOD_DAYS = 5.0
 DEFAULT_MAX_PERIOD_DAYS = 30.0
 DEFAULT_MAX_CATALOGUE_MAGNITUDE = 5.0
@@ -732,7 +732,7 @@ def _parser() -> argparse.ArgumentParser:
         "--start-utc",
         type=parse_utc,
         default=DEFAULT_START_UTC,
-        help="inclusive UTC lower boundary; default excludes the isolated March datum",
+        help="inclusive UTC lower boundary; default covers the complete MMTO archive",
     )
     return parser
 

@@ -6,6 +6,10 @@ installation-masked MMTO, and advanced visible-sky operator line.
 
 ## V26 development line
 
+- The active bounded MMTO queue and variable-star product now start at
+  2026-01-01, matching the first directory in the remote MMTO archive. The
+  durable cursor can continue backward from 2026-06-29 without a state reset;
+  frozen v18-v25 runtimes retain their historical boundaries.
 - V26 is based directly on frozen v25 and is not yet a packaged release.
 - Planet-candidate ranking retains direct aperture measurements, accepted
   saturated-wing model estimates, and clipped saturated-aperture flux lower

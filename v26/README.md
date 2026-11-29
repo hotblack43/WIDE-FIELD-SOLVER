@@ -380,8 +380,9 @@ v26 state is written, these values are inherited from
 `mmto-v24-backfill-state.json`. They advance only after the selected batch has
 receipts and remain unchanged after a dry run, transfer failure, or solver
 failure without a receipt. A later derived-product failure does not undo
-completed image work. The default oldest night is 2026-06-30; moving earlier
-requires an explicit `--oldest-night YYYY-MM-DD`.
+completed image work. The default oldest night is 2026-01-01, the first
+observing-night directory in the MMTO archive; use `--oldest-night YYYY-MM-DD`
+to select a later operational floor explicitly.
 
 V26 runs planet photometry through `v26/plot_ALL_planets_v26.sh`. The wrapper
 retries only transient JPL Horizons connection, read, and retryable HTTP
@@ -481,8 +482,8 @@ The nightly value is `-2.5 log10(mean(10^(-0.4 m_corrected)))`. No distance
 correction or catalogue zero-point shift is applied. Phase folding changes only
 the plotted horizontal coordinate; it does not change any measured or corrected
 magnitude. The default selection is strictly `5 < period < 30` days and
-catalogue magnitude `< 5.0`. It starts at `2026-06-30T00:00:00Z`, excluding the
-isolated March datum only from this added product. Change these controls with
+catalogue magnitude `< 5.0`. It starts at `2026-01-01T00:00:00Z`, covering the
+complete MMTO archive. Change these controls with
 `--variable-min-period-days`, `--variable-max-period-days`,
 `--variable-max-catalogue-magnitude`, and `--variable-start-utc`. VSX
 associations are read from the frozen v26 file; routine plotting is offline.

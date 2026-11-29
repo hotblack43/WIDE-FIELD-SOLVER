@@ -26,7 +26,8 @@ on frozen v19 and retains every v19 solver and derived product. Its default
 queue selects at most 40 unfinished images, asks MMTO for only one observing
 night per request, prioritises existing unreceipted downloads and the current
 night, then resumes a durable backward cursor. Any solver receipt marks the
-source checksum complete. The default historical floor is 2026-06-30.
+source checksum complete. The default historical floor is 2026-01-01, the
+first observing-night directory in the MMTO archive.
 
 **MMTO variable-star phase curves (5 November 2026):** v26 replaces v19's
 chronological PDF with `variable_star_phase_curves.pdf`. Confirmed VSX variables
@@ -37,9 +38,9 @@ zero-point shift. Measurements are grouped by physical VSX object, MMTO
 observing night, and native channel; their corrected relative fluxes are
 averaged and converted back to one plotted magnitude. The default strict
 selection is `5 < period < 30` days and catalogue magnitude `< 5.0`; each limit
-remains command-line configurable. The variable product alone begins at
-2026-06-30 UTC, leaving the isolated March measurement in the database and
-measurement audit. A frozen 1-arcsecond VSX cross-match makes plotting offline
+remains command-line configurable. The variable product begins at 2026-01-01
+UTC and therefore covers the complete MMTO archive. A frozen 1-arcsecond VSX
+cross-match makes plotting offline
 and cannot seed fitting or identification.
 Each channel is also fitted independently in magnitude space with the
 catalogue period fixed. The PDF overlays the sinusoid and reports the

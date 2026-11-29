@@ -83,6 +83,12 @@ def write_state(
 
 
 class V26ProgressInheritanceTests(unittest.TestCase):
+    def test_v26_defaults_cover_the_complete_2026_mmto_archive(self):
+        args = PIPELINE._build_parser().parse_args([])
+
+        self.assertEqual(args.oldest_night, date(2026, 1, 1))
+        self.assertEqual(args.variable_start_utc, "2026-01-01T00:00:00Z")
+
     def test_host_selected_results_state_selects_the_matching_archive(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

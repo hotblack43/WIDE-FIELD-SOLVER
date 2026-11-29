@@ -67,7 +67,7 @@ DEFAULT_MAX_IMAGES = 40
 DEFAULT_SOLVER_WORKERS = 4
 DEFAULT_MAX_HUMIDITY_PERCENT = 80.0
 DEFAULT_WEATHER_MAX_AGE_SECONDS = 120.0
-DEFAULT_OLDEST_NIGHT = date(2026, 6, 30)
+DEFAULT_OLDEST_NIGHT = date(2026, 1, 1)
 UTC = timezone.utc
 CADENCE = timedelta(minutes=20)
 CADENCE_BOUNDARY_TOLERANCE = timedelta(minutes=2)
@@ -310,7 +310,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--variable-start-utc",
-        default="2026-06-30T00:00:00Z",
+        default="2026-01-01T00:00:00Z",
         help="inclusive UTC start for variable-star phase curves",
     )
     parser.add_argument(
@@ -645,7 +645,7 @@ def _stage_commands(
     variable_min_period_days: float = 5.0,
     variable_max_period_days: float = 30.0,
     variable_max_catalogue_magnitude: float = 5.0,
-    variable_start_utc: str = "2026-06-30T00:00:00Z",
+    variable_start_utc: str = "2026-01-01T00:00:00Z",
 ) -> tuple[tuple[str, list[str]], ...]:
     stages = list(
         _v19_stage_commands(
